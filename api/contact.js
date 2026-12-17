@@ -13,7 +13,9 @@ const LIMITS = { name: 80, email: 160, message: 4000 };
 
 // Where messages land. Defaults to the address the site publishes; the Resend
 // testing sender can only deliver to the account owner until a domain is verified.
-const CONTACT_TO = process.env.CONTACT_EMAIL || 'Dandimenigopichand6@gmail.com';
+// Hard-coded on purpose: the Resend testing sender only delivers to the account
+// owner, and this is the address the site publishes. Change both together.
+const CONTACT_TO = 'Dandimenigopichand6@gmail.com';
 
 const clean = (value, max) =>
   String(value ?? '')
