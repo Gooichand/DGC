@@ -37,9 +37,9 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
           <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               {project.own ? (
-                <span className="hidden items-center gap-2 sm:flex">
-                  <span className="font-display text-lg leading-none text-crimson-2">S</span>
-                  <span className="text-[10px] font-bold tracking-[0.34em] text-bone/80">ORIGINAL</span>
+                <span className="flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="text-[9px] font-bold tracking-[0.22em] text-crimson-2 sm:text-[10px] sm:tracking-[0.3em]">SERIES</span>
+                  <span className="text-[9px] font-bold tracking-[0.22em] text-bone/80 sm:text-[10px] sm:tracking-[0.3em]">ORIGINAL</span>
                 </span>
               ) : (
                 <span />
