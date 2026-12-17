@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { EASE } from './fx';
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Status = 'idle' | 'sent';
 
 const field =
   'w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-[15px] text-bone placeholder:text-smoke focus:border-crimson-2 focus:outline-none';
@@ -11,29 +11,19 @@ const field =
 /** A real contact route: posts to /api/contact, which emails him. No mail client needed. */
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  /** No server needed: the button opens the visitor's mail app with the message ready to send. */
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    setStatus('sending');
-    setError('');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: data.get('name'), email: data.get('email'), message: data.get('message') }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error || 'The form could not send. Use the email address instead.');
-      form.reset();
-      setStatus('sent');
-    } catch (err) {
-      setStatus('error');
-      setError(err instanceof Error ? err.message : 'Something went wrong.');
-    }
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get('name') ?? '');
+    const from = String(data.get('email') ?? '');
+    const message = String(data.get('message') ?? '');
+    const subject = `Portfolio message from ${name}`;
+    const body = `${message}\n\n—\n${name}\n${from}`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus('sent');
   }
 
   async function copyEmail() {
@@ -51,7 +41,7 @@ export default function Contact() {
       <div>
         <p className="font-serif text-3xl italic leading-tight text-bone sm:text-4xl">Hiring, mentoring, or curious?</p>
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-mist">
-          The fastest route is the form. It lands in my inbox and I reply from {profile.email}. No mail client needed.
+          Email is the fastest route: copy the address, or write below and the button opens the message ready to send.
         </p>
 
         <div className="mt-7 flex flex-col gap-3">
@@ -120,18 +110,17 @@ export default function Contact() {
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            disabled={status === 'sending'}
             className="flex min-h-12 items-center gap-2 rounded-full bg-crimson px-7 text-sm font-bold tracking-[0.1em] text-white shadow-[0_0_40px_rgba(229,19,43,0.35)] transition hover:bg-crimson-2 disabled:opacity-60"
           >
-            {status === 'sending' ? 'SENDING…' : status === 'sent' ? 'SENT ✓' : 'SEND MESSAGE'}
+            EMAIL ME
           </button>
           <span role="status" aria-live="polite" className="text-xs leading-snug text-mist">
-            {status === 'sent' && 'Thank you — it is in my inbox.'}
-            {status === 'error' && error}
+            {status === 'sent' && 'Your mail app should be open with the message ready — press send there.'}
+
           </span>
         </div>
         <p className="mt-4 text-[11px] leading-relaxed text-smoke">
-          Your name, email and message are sent to {profile.email} and used only to reply.
+          Nothing is stored on this site. Your message goes straight to {profile.email}.
         </p>
       </motion.form>
     </div>
