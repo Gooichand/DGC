@@ -120,9 +120,9 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
 /** Small fictional platform mark used in the nav and on cards. */
 export function SeriesMark({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-baseline gap-1.5 ${className}`}>
-      <span className="font-display leading-none tracking-[0.16em] text-bone">SERIES</span>
-      <span aria-hidden className="h-[0.34em] w-[0.34em] rounded-full bg-crimson-2" />
+    <span className={`inline-flex items-baseline gap-1.5 whitespace-nowrap ${className}`}>
+      <span className="font-display leading-none tracking-[0.14em] text-crimson-2">DGC</span>
+      <span className="font-display leading-none tracking-[0.14em] text-bone">SERIES</span>
     </span>
   );
 }
