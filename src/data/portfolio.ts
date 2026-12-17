@@ -404,7 +404,16 @@ export const certifications: Certification[] = [
   { issuer: 'Shadow Fox', name: 'Cybersecurity Internship Certificate (2025)' },
 ];
 
-export type Skill = { name: string; mono: string; note?: string; where: string };
+export type Skill = {
+  name: string;
+  /** two-letter fallback shown if a tool has no mark */
+  mono: string;
+  note?: string;
+  /** where it was actually used */
+  where: string;
+  /** search keywords: what the tool was used for */
+  tags: string[];
+};
 export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
 
 /**
@@ -417,13 +426,13 @@ export const skillCategories: SkillCategory[] = [
     title: 'Digital Forensics',
     subtitle: 'Acquire, examine, report',
     skills: [
-      { name: 'Autopsy', mono: 'Au', where: 'Cyber Privilege · disk and image exams' },
-      { name: 'Volatility', mono: 'Vo', where: 'Memory dumps · Cyber Privilege' },
-      { name: 'Wireshark', mono: 'Ws', where: 'Shadow Fox · packet captures' },
-      { name: 'OSINT', mono: 'Os', where: 'Amroha Police · Cyber Privilege' },
-      { name: 'Maltego', mono: 'Ml', where: 'Link analysis on OSINT cases' },
-      { name: 'Android Forensics', mono: 'Ad', where: 'APCSIP-2026 · mobile evidence' },
-      { name: 'Evidence Acquisition', mono: 'Ev', where: 'Chain of custody · Cyber Privilege' },
+      { name: 'Autopsy', mono: 'Au', where: 'Cyber Privilege · disk and image exams', tags: ['disk image', 'file carving', 'timeline'] },
+      { name: 'Volatility', mono: 'Vo', where: 'Memory dumps · Cyber Privilege', tags: ['memory dump', 'RAM artefacts', 'process list'] },
+      { name: 'Wireshark', mono: 'Ws', where: 'Shadow Fox · packet captures', tags: ['pcap', 'protocol filters', 'traffic'] },
+      { name: 'OSINT', mono: 'Os', where: 'Amroha Police · Cyber Privilege', tags: ['open sources', 'recon', 'attribution'] },
+      { name: 'Maltego', mono: 'Ml', where: 'Link analysis on OSINT cases', tags: ['link analysis', 'entity graph', 'transforms'] },
+      { name: 'Android Forensics', mono: 'Ad', where: 'APCSIP-2026 · mobile evidence', tags: ['mobile extraction', 'app data', 'device artefacts'] },
+      { name: 'Evidence Acquisition', mono: 'Ev', where: 'Chain of custody · Cyber Privilege', tags: ['chain of custody', 'imaging', 'hashing'] },
     ],
   },
   {
@@ -431,13 +440,13 @@ export const skillCategories: SkillCategory[] = [
     title: 'Offensive Security',
     subtitle: 'Recon, test, exploit',
     skills: [
-      { name: 'Burp Suite', mono: 'Bu', where: 'Cyber War Lab · web app testing' },
-      { name: 'Nmap', mono: 'Nm', where: 'Network Port Scanner-DGC' },
-      { name: 'Metasploit', mono: 'Ms', where: 'Cyber War Lab · lab exploitation' },
-      { name: 'Kali Linux', mono: 'Kl', where: 'Daily driver for the lab' },
-      { name: 'OWASP Top 10', mono: 'Ow', where: 'Cyber War Lab · web assessments' },
-      { name: 'Vulnerability Assessment', mono: 'Va', where: 'Shadow Fox · Cyber War Lab' },
-      { name: 'CTF Analysis', mono: 'Ct', where: 'Cyber War Lab · CTF tasks' },
+      { name: 'Burp Suite', mono: 'Bu', where: 'Cyber War Lab · web app testing', tags: ['proxy', 'request replay', 'web testing'] },
+      { name: 'Nmap', mono: 'Nm', where: 'Network Port Scanner-DGC', tags: ['port scan', 'service detection', 'recon'] },
+      { name: 'Metasploit', mono: 'Ms', where: 'Cyber War Lab · lab exploitation', tags: ['exploitation', 'payloads', 'sessions'] },
+      { name: 'Kali Linux', mono: 'Kl', where: 'Daily driver for the lab', tags: ['pentest distro', 'tooling', 'lab'] },
+      { name: 'OWASP Top 10', mono: 'Ow', where: 'Cyber War Lab · web assessments', tags: ['web risks', 'access control', 'injection'] },
+      { name: 'Vulnerability Assessment', mono: 'Va', where: 'Shadow Fox · Cyber War Lab', tags: ['scanning', 'risk rating', 'remediation'] },
+      { name: 'CTF Analysis', mono: 'Ct', where: 'Cyber War Lab · CTF tasks', tags: ['CTF tasks', 'puzzle analysis', 'lab practice'] },
     ],
   },
   {
@@ -445,12 +454,12 @@ export const skillCategories: SkillCategory[] = [
     title: 'SOC & Response',
     subtitle: 'Detect, triage, respond',
     skills: [
-      { name: 'Splunk', mono: 'Sp', where: 'SOC training · log review' },
-      { name: 'MITRE ATT&CK', mono: 'Mt', where: 'Cyber War Lab · mapping findings' },
-      { name: 'Cyber Kill Chain', mono: 'Kc', where: 'Cyber War Lab · attack paths' },
-      { name: 'Incident Response', mono: 'Ir', where: 'Cyber Privilege · Amroha Police' },
-      { name: 'Log Analysis', mono: 'La', where: 'Cyber Privilege · daily reports' },
-      { name: 'Qualys CSAM', mono: 'Qc', where: 'CSAM Combat certificate, 2025' },
+      { name: 'Splunk', mono: 'Sp', where: 'SOC training · log review', tags: ['log search', 'SIEM queries', 'alert review'] },
+      { name: 'MITRE ATT&CK', mono: 'Mt', where: 'Cyber War Lab · mapping findings', tags: ['TTP mapping', 'techniques', 'detection'] },
+      { name: 'Cyber Kill Chain', mono: 'Kc', where: 'Cyber War Lab · attack paths', tags: ['attack stages', 'intrusion path', 'analysis'] },
+      { name: 'Incident Response', mono: 'Ir', where: 'Cyber Privilege · Amroha Police', tags: ['triage', 'containment', 'reporting'] },
+      { name: 'Log Analysis', mono: 'La', where: 'Cyber Privilege · daily reports', tags: ['log review', 'event triage', 'daily reports'] },
+      { name: 'Qualys CSAM', mono: 'Qc', where: 'CSAM Combat certificate, 2025', tags: ['asset inventory', 'CSAM', 'hygiene'] },
     ],
   },
   {
@@ -458,13 +467,13 @@ export const skillCategories: SkillCategory[] = [
     title: 'Code & Automation',
     subtitle: 'Python first, then the rest',
     skills: [
-      { name: 'Python', mono: 'Py', note: 'Primary', where: 'LOOK-DGC · EVID-DGC · this site' },
-      { name: 'JavaScript', mono: 'Js', where: 'EVID-DGC · AgriPredict' },
-      { name: 'TypeScript', mono: 'Ts', where: 'AgriPredict · this portfolio' },
-      { name: 'Bash', mono: 'Sh', where: 'Linux automation · lab scripts' },
-      { name: 'PowerShell', mono: 'Ps', where: 'Windows forensics labs' },
-      { name: 'SQL', mono: 'Sql', where: 'Supabase queries · case data' },
-      { name: 'Git & GitHub', mono: 'Git', where: 'GSSoC 2025 · SWOC 2026 · all projects' },
+      { name: 'Python', mono: 'Py', note: 'Primary', where: 'LOOK-DGC · EVID-DGC · this site', tags: ['automation', 'scripting', 'tooling'] },
+      { name: 'JavaScript', mono: 'Js', where: 'EVID-DGC · AgriPredict', tags: ['frontend', 'APIs', 'web apps'] },
+      { name: 'TypeScript', mono: 'Ts', where: 'AgriPredict · this portfolio', tags: ['types', 'React apps', 'tooling'] },
+      { name: 'Bash', mono: 'Sh', where: 'Linux automation · lab scripts', tags: ['shell scripts', 'Linux automation', 'lab setup'] },
+      { name: 'PowerShell', mono: 'Ps', where: 'Windows forensics labs', tags: ['Windows scripting', 'forensics labs', 'automation'] },
+      { name: 'SQL', mono: 'Sql', where: 'Supabase queries · case data', tags: ['queries', 'joins', 'schema'] },
+      { name: 'Git & GitHub', mono: 'Git', where: 'GSSoC 2025 · SWOC 2026 · all projects', tags: ['version control', 'pull requests', 'open source'] },
     ],
   },
   {
@@ -472,12 +481,12 @@ export const skillCategories: SkillCategory[] = [
     title: 'Web & Deployment',
     subtitle: 'Ship it end to end',
     skills: [
-      { name: 'React', mono: 'Re', where: 'EVID-DGC · this portfolio' },
-      { name: 'Node.js', mono: 'No', where: 'EVID-DGC backend' },
-      { name: 'Next.js', mono: 'Nx', where: 'AgriPredict app router' },
-      { name: 'Tailwind CSS', mono: 'Tw', where: 'This portfolio' },
-      { name: 'Vercel', mono: 'Vc', where: 'AgriPredict · this site' },
-      { name: 'Render', mono: 'Rn', where: 'EVID-DGC live deployment' },
+      { name: 'React', mono: 'Re', where: 'EVID-DGC · this portfolio', tags: ['components', 'hooks', 'UI'] },
+      { name: 'Node.js', mono: 'No', where: 'EVID-DGC backend', tags: ['backend', 'REST APIs', 'server'] },
+      { name: 'Next.js', mono: 'Nx', where: 'AgriPredict app router', tags: ['app router', 'SSR', 'routing'] },
+      { name: 'Tailwind CSS', mono: 'Tw', where: 'This portfolio', tags: ['utility CSS', 'responsive', 'design system'] },
+      { name: 'Vercel', mono: 'Vc', where: 'AgriPredict · this site', tags: ['deploy', 'CI from GitHub', 'previews'] },
+      { name: 'Render', mono: 'Rn', where: 'EVID-DGC live deployment', tags: ['deploy', 'env vars', 'backend hosting'] },
     ],
   },
   {
@@ -485,12 +494,12 @@ export const skillCategories: SkillCategory[] = [
     title: 'Data & AI',
     subtitle: 'Models, pixels, storage',
     skills: [
-      { name: 'PyTorch', mono: 'Pt', where: 'LOOK-DGC · TruFor verification' },
-      { name: 'OpenCV', mono: 'Cv', where: 'LOOK-DGC · 39 image checks' },
-      { name: 'NumPy', mono: 'Np', where: 'LOOK-DGC · image maths' },
-      { name: 'PySide6', mono: 'Qt', where: 'LOOK-DGC desktop workbench' },
-      { name: 'Hugging Face', mono: 'Hf', where: 'AgriPredict assistant' },
-      { name: 'Supabase', mono: 'Sb', where: 'EVID-DGC database and auth' },
+      { name: 'PyTorch', mono: 'Pt', where: 'LOOK-DGC · TruFor verification', tags: ['models', 'inference', 'tensors'] },
+      { name: 'OpenCV', mono: 'Cv', where: 'LOOK-DGC · 39 image checks', tags: ['image ops', 'preprocessing', 'detection'] },
+      { name: 'NumPy', mono: 'Np', where: 'LOOK-DGC · image maths', tags: ['arrays', 'image maths', 'stats'] },
+      { name: 'PySide6', mono: 'Qt', where: 'LOOK-DGC desktop workbench', tags: ['desktop UI', 'Qt widgets', 'workbench'] },
+      { name: 'Hugging Face', mono: 'Hf', where: 'AgriPredict assistant', tags: ['models', 'inference API', 'assistant'] },
+      { name: 'Supabase', mono: 'Sb', where: 'EVID-DGC database and auth', tags: ['Postgres', 'auth', 'storage'] },
     ],
   },
   {
@@ -498,13 +507,13 @@ export const skillCategories: SkillCategory[] = [
     title: 'Systems & Infra',
     subtitle: 'Linux, containers, chains',
     skills: [
-      { name: 'Linux', mono: 'Lx', where: 'Kali · Ubuntu lab' },
-      { name: 'Windows', mono: 'Win', where: 'CDAC forensics bootcamp' },
-      { name: 'Docker', mono: 'Dk', where: 'LOOK-DGC shipped image' },
-      { name: 'VMware & VirtualBox', mono: 'Vm', where: 'Practice labs' },
-      { name: 'IPFS', mono: 'Ip', where: 'EVID-DGC evidence storage' },
-      { name: 'Web3 / Polygon', mono: 'W3', where: 'EVID-DGC custody ledger' },
-      { name: 'MetaMask', mono: 'Mm', where: 'EVID-DGC wallet sign-in' },
+      { name: 'Linux', mono: 'Lx', where: 'Kali · Ubuntu lab', tags: ['Kali', 'Ubuntu', 'system admin'] },
+      { name: 'Windows', mono: 'Win', where: 'CDAC forensics bootcamp', tags: ['forensics', 'PowerShell', 'artefacts'] },
+      { name: 'Docker', mono: 'Dk', where: 'LOOK-DGC shipped image', tags: ['images', 'containers', 'packaging'] },
+      { name: 'VMware & VirtualBox', mono: 'Vm', where: 'Practice labs', tags: ['VMs', 'snapshots', 'lab isolation'] },
+      { name: 'IPFS', mono: 'Ip', where: 'EVID-DGC evidence storage', tags: ['pinning', 'CIDs', 'evidence storage'] },
+      { name: 'Web3 / Polygon', mono: 'W3', where: 'EVID-DGC custody ledger', tags: ['smart contracts', 'testnet', 'ledger'] },
+      { name: 'MetaMask', mono: 'Mm', where: 'EVID-DGC wallet sign-in', tags: ['wallet', 'sign-in', 'signing'] },
     ],
   },
 ];
