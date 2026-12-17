@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { projects, skillCategories, type Skill } from '../data/portfolio';
+import { toolLogos } from '../data/toolLogos';
 import { EASE, SectionHeading } from './fx';
 
 const HUES = ['#ff3d5a', '#ff8a5c', '#4cc9ff', '#46e3a8', '#b98bff', '#7ee0ff', '#ffb547'];
@@ -32,7 +33,7 @@ export default function Skills() {
         aside={
           <p className="max-w-sm text-sm text-mist">
             One tree, {totalSkills} tools, {skillCategories.length} branches. Open a branch to see the tools in it,
-            and the line beside each one says where I actually used it.
+            the line beside each one says where I actually used it, and the keywords underneath say what I used it for.
           </p>
         }
       />
@@ -201,43 +202,84 @@ function Branch({
 }
 
 function Leaf({ skill, hue, index, last }: { skill: Skill; hue: string; index: number; last: boolean }) {
+  const logo = toolLogos[skill.name];
+  const tint = logo?.color ?? hue;
+
   return (
     <li className="relative">
       {/* elbow into the branch trunk */}
-      <span aria-hidden className="pointer-events-none absolute -left-4 top-1/2 h-px w-4" style={{ background: `${hue}40` }} />
-      {last && <span aria-hidden className="pointer-events-none absolute -left-4 top-[calc(50%+1px)] bottom-0 w-px bg-ink-2" />}
+      <span aria-hidden className="pointer-events-none absolute -left-4 top-[26px] h-px w-4" style={{ background: `${hue}40` }} />
+      {last && <span aria-hidden className="pointer-events-none absolute -left-4 top-[27px] bottom-0 w-px bg-ink-2" />}
 
       <motion.div
         initial={{ opacity: 0, x: -6 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.35, ease: EASE, delay: Math.min(index * 0.025, 0.25) }}
-        className="group flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md py-2 pl-4 pr-2 transition-colors duration-300 hover:bg-white/[0.03] md:py-2.5 md:pl-5"
+        className="group flex items-start gap-3 rounded-lg py-2 pl-4 pr-2 transition-colors duration-300 hover:bg-white/[0.035] md:py-2.5 md:pl-5"
       >
         <span
           aria-hidden
-          className="w-7 shrink-0 rounded text-center font-mono text-[10px] leading-[18px] transition-colors duration-300"
-          style={{ background: `${hue}1a`, color: hue }}
+          className="mt-px grid h-8 w-8 shrink-0 place-items-center rounded-[10px] transition-transform duration-300 group-hover:scale-[1.06]"
+          style={{ background: `${tint}1a`, boxShadow: `inset 0 0 0 1px ${tint}33` }}
         >
-          {skill.mono}
-        </span>
-
-        <span className="flex items-center gap-2 text-[13.5px] font-semibold leading-tight text-bone/90 transition-colors duration-300 group-hover:text-bone md:text-sm">
-          {skill.name}
-          {skill.note && (
-            <span
-              className="rounded px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-ink"
-              style={{ background: hue }}
+          {logo ? (
+            <svg
+              viewBox={logo.vb}
+              className="h-[17px] w-[17px]"
+              style={{ color: tint }}
+              role="img"
+              aria-label={`${skill.name} logo`}
             >
-              {skill.note}
+              {logo.d ? (
+                <path d={logo.d} fill="currentColor" />
+              ) : (
+                <g dangerouslySetInnerHTML={{ __html: logo.raw ?? '' }} />
+              )}
+            </svg>
+          ) : (
+            <span className="font-mono text-[10px] leading-none" style={{ color: tint }}>
+              {skill.mono}
             </span>
           )}
         </span>
 
-        <span aria-hidden className="mx-1 hidden h-px flex-1 self-center border-b border-dotted border-white/15 md:block" />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="flex items-center gap-2 text-[13.5px] font-semibold leading-tight text-bone/90 transition-colors duration-300 group-hover:text-bone md:text-sm">
+              {skill.name}
+              {skill.note && (
+                <span
+                  className="rounded px-1.5 py-px font-mono text-[9px] uppercase tracking-wider text-ink"
+                  style={{ background: hue }}
+                >
+                  {skill.note}
+                </span>
+              )}
+            </span>
 
-        <span className="w-full pl-10 text-[11px] leading-snug text-smoke transition-colors duration-300 group-hover:text-mist md:w-auto md:max-w-[46%] md:shrink-0 md:pl-0 md:text-right">
-          {skill.where}
-        </span>
+            <span aria-hidden className="mx-1 hidden h-px flex-1 self-center border-b border-dotted border-white/25 md:block" />
+
+            <span className="w-full text-[11px] leading-snug text-smoke transition-colors duration-300 group-hover:text-mist md:w-auto md:max-w-[46%] md:shrink-0 md:text-right">
+              {skill.where}
+            </span>
+          </div>
+
+          <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            {skill.tags.map((tag, i) => (
+              <span
+                key={tag}
+                className="whitespace-nowrap font-mono text-[9.5px] uppercase tracking-[0.13em] text-smoke/70 transition-colors duration-300 group-hover:text-smoke"
+              >
+                {tag}
+                {i < skill.tags.length - 1 && (
+                  <span aria-hidden className="pl-1.5 text-white/20">
+                    ·
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
       </motion.div>
     </li>
   );
