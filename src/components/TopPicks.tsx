@@ -9,9 +9,9 @@ export default function TopPicks() {
   const rail = useRef<HTMLDivElement>(null);
   return (
     <>
-      <SectionHeading kicker="Top 10 · from the profile" title="The Top 10" />
+      <SectionHeading kicker="Shortlist" title="The Shortlist" aside={<p className="max-w-xs text-sm text-mist">The eight lines that matter on a first pass.</p>} />
       <div className="group/rail relative">
-        <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-2 overflow-x-auto py-6">
+        <div ref={rail} className="rail gutter flex snap-x snap-mandatory scroll-pl-[var(--gutter)] gap-2 overflow-x-auto py-6">
           {topPicks.map((pick, i) => (
             <motion.div
               key={pick.title}
@@ -24,7 +24,7 @@ export default function TopPicks() {
               <span
                 aria-hidden
                 className="text-outline -mr-6 select-none font-display leading-[0.78] transition duration-500 group-hover:[-webkit-text-stroke-color:rgba(255,61,90,0.85)] sm:-mr-8"
-                style={{ fontSize: i === 9 ? 'clamp(9rem, 22vw, 15rem)' : 'clamp(11rem, 26vw, 19rem)', letterSpacing: i === 9 ? '-0.06em' : 0 }}
+                style={{ fontSize: i === topPicks.length - 1 ? 'clamp(9rem, 22vw, 15rem)' : 'clamp(11rem, 26vw, 19rem)', letterSpacing: i === topPicks.length - 1 ? '-0.06em' : 0 }}
               >
                 {i + 1}
               </span>

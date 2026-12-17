@@ -21,7 +21,7 @@ export default function Achievements() {
 
   return (
     <>
-      <SectionHeading kicker="Awards season" title="Top Moments" />
+      <SectionHeading kicker="Recognition" title="Recognition" aside={<p className="max-w-xs text-sm text-mist">Programmes, certifications and open-source roles — the paper trail behind the work.</p>} />
 
       <div className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 [perspective:1400px]">
         {achievements.map((a, i) => (
@@ -67,7 +67,7 @@ export default function Achievements() {
       <div className="mt-16">
         <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-2">
           <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
-            Certified <span className="text-mist">· {certifications.length} credentials</span>
+            Certified <span className="text-mist">· {certifications.length}</span>
           </h3>
           <p className="text-xs text-smoke">{issuers.join(' · ')}</p>
         </div>

@@ -20,7 +20,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         </motion.div>
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
+          <p className="font-serif text-3xl italic leading-tight text-bone">The whole story, on one page.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
             Education, training, projects, achievements and {certifications.length} certifications — view it here or take a copy with you.
           </p>
