@@ -86,7 +86,7 @@ export default function Hero({ onPlay, onResume }: { onPlay: () => void; onResum
             srcSet={profile.portrait.srcSet}
             sizes="(max-width: 1024px) 100vw, 50vw"
             alt={profile.portrait.alt}
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
+            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:radial-gradient(ellipse_78%_88%_at_50%_42%,#000_56%,rgba(0,0,0,0.55)_74%,transparent_92%)]"
           />
           {/* crimson rim light on the image edge */}
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
