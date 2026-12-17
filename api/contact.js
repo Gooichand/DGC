@@ -77,14 +77,18 @@ export default async function handler(req, res) {
     const result = await resendClient().emails.send({
       from: 'Portfolio contact <onboarding@resend.dev>',
       to: [process.env.ALERT_EMAIL],
-      reply_to: email,
+      replyTo: email,
       subject,
       text,
       html,
     });
     if (result?.error) {
       console.error('contact: resend rejected the message', result.error);
-      return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please email me directly.' });
+      return res.status(502).json({
+        ok: false,
+        error: 'The message could not be delivered. Please email me directly.',
+        reason: result.error.message || String(result.error),
+      });
     }
     return res.status(200).json({ ok: true });
   } catch (error) {
