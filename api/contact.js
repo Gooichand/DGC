@@ -11,6 +11,10 @@ const CONTACT_RATE_LIMIT = { prefix: 'contact', limit: 5, windowSec: 600 };
 
 const LIMITS = { name: 80, email: 160, message: 4000 };
 
+// Where messages land. Defaults to the address the site publishes; the Resend
+// testing sender can only deliver to the account owner until a domain is verified.
+const CONTACT_TO = process.env.CONTACT_EMAIL || 'Dandimenigopichand6@gmail.com';
+
 const clean = (value, max) =>
   String(value ?? '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -57,8 +61,8 @@ export default async function handler(req, res) {
   if (!isEmail(email)) return res.status(400).json({ ok: false, error: 'That email address does not look right.' });
   if (message.length < 10) return res.status(400).json({ ok: false, error: 'Please write a little more in the message.' });
 
-  if (!process.env.RESEND_API_KEY || !process.env.ALERT_EMAIL) {
-    console.error('contact: RESEND_API_KEY or ALERT_EMAIL is not set');
+  if (!process.env.RESEND_API_KEY) {
+    console.error('contact: RESEND_API_KEY is not set');
     return res.status(503).json({ ok: false, error: 'The form is offline right now. Please email me directly.' });
   }
 
@@ -76,7 +80,7 @@ export default async function handler(req, res) {
   try {
     const result = await resendClient().emails.send({
       from: 'Portfolio contact <onboarding@resend.dev>',
-      to: [process.env.ALERT_EMAIL],
+      to: [CONTACT_TO],
       replyTo: email,
       subject,
       text,
@@ -84,11 +88,7 @@ export default async function handler(req, res) {
     });
     if (result?.error) {
       console.error('contact: resend rejected the message', result.error);
-      return res.status(502).json({
-        ok: false,
-        error: 'The message could not be delivered. Please email me directly.',
-        reason: result.error.message || String(result.error),
-      });
+      return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please email me directly.' });
     }
     return res.status(200).json({ ok: true });
   } catch (error) {
