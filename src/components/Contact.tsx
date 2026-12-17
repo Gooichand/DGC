@@ -130,7 +130,7 @@ export default function Contact() {
           </span>
         </div>
         <p className="mt-4 text-[11px] leading-relaxed text-smoke">
-          Nothing is stored on this site. Your message goes straight to {profile.email}.
+          Delivered straight to his inbox. No account needed on your side.
         </p>
       </motion.form>
     </div>
