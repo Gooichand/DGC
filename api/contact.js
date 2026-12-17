@@ -88,11 +88,11 @@ export default async function handler(req, res) {
     });
     if (result?.error) {
       console.error('contact: resend rejected the message', result.error);
-      return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please email me directly.' });
+      return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please email me directly.', reason: result.error.message || String(result.error) });
     }
     return res.status(200).json({ ok: true });
   } catch (error) {
     console.error('contact: send failed', error);
-    return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please email me directly.' });
+    return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please email me directly.', reason: error?.message || String(error) });
   }
 }
