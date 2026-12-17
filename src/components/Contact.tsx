@@ -3,27 +3,35 @@ import { motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { EASE } from './fx';
 
-type Status = 'idle' | 'sent';
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+const ENDPOINT = 'https://formspree.io/f/maejbgql';
 
 const field =
   'w-full rounded-lg border border-white/15 bg-black/40 px-4 py-3 text-[15px] text-bone placeholder:text-smoke focus:border-crimson-2 focus:outline-none';
 
-/** A real contact route: posts to /api/contact, which emails him. No mail client needed. */
+/** A real contact route: the form posts straight to his inbox, no mail client needed. */
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   const [copied, setCopied] = useState(false);
 
-  /** No server needed: the button opens the visitor's mail app with the message ready to send. */
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get('name') ?? '');
-    const from = String(data.get('email') ?? '');
-    const message = String(data.get('message') ?? '');
-    const subject = `Portfolio message from ${name}`;
-    const body = `${message}\n\n—\n${name}\n${from}`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus('sent');
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setStatus('sending');
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   }
 
   async function copyEmail() {
@@ -41,7 +49,7 @@ export default function Contact() {
       <div>
         <p className="font-serif text-3xl italic leading-tight text-bone sm:text-4xl">Hiring, mentoring, or curious?</p>
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-mist">
-          Email is the fastest route: copy the address, or write below and the button opens the message ready to send.
+          Write below and it lands in his inbox. Prefer your own mail app? Copy the address and send it from there.
         </p>
 
         <div className="mt-7 flex flex-col gap-3">
@@ -106,17 +114,19 @@ export default function Contact() {
           <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">Message</span>
           <textarea name="message" required maxLength={4000} rows={5} className={`${field} resize-y`} placeholder="Role, team, or what you want to talk about" />
         </label>
+        <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <button
             type="submit"
+            disabled={status === 'sending'}
             className="flex min-h-12 items-center gap-2 rounded-full bg-crimson px-7 text-sm font-bold tracking-[0.1em] text-white shadow-[0_0_40px_rgba(229,19,43,0.35)] transition hover:bg-crimson-2 disabled:opacity-60"
           >
-            EMAIL ME
+            {status === 'sending' ? 'SENDING…' : 'SEND MESSAGE'}
           </button>
           <span role="status" aria-live="polite" className="text-xs leading-snug text-mist">
-            {status === 'sent' && 'Your mail app should be open with the message ready — press send there.'}
-
+            {status === 'sent' && 'Message sent. He has it and will reply to your address.'}
+            {status === 'error' && 'That did not go through. Copy the email address and write to him directly.'}
           </span>
         </div>
         <p className="mt-4 text-[11px] leading-relaxed text-smoke">
